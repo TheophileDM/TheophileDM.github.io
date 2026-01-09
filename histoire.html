@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Histoire d’Arcane</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="split-bg">
+
+<div class="transition-overlay"></div>
+
+<a href="index.html" class="back-btn">Retour</a>
+
+<h1 class="page-title neon-title">Histoire d’Arcane</h1>
+
+<div class="contenu story-box">
+
+    <!-- SECTION 1 -->
+    <h2 class="story-title">Deux villes très différentes</h2>
+
+    <img src="images/piltover.jpg" class="story-img left" alt="Piltover">
+
+    <p>
+        L’histoire d’Arcane se déroule dans deux villes opposées :
+        <strong class="hextech">Piltover</strong> et
+        <strong class="zaun">Zaun</strong>.
+    </p>
+
+    <p>
+        <strong class="hextech">Piltover</strong> est une ville riche, propre et très avancée.
+        On l’appelle la <em>cité du progrès</em> grâce à la technologie Hextech,
+        utilisée par des inventeurs comme
+        <strong class="hextech">Jayce</strong> et
+        <strong class="hextech">Viktor</strong>.
+    </p>
+
+    <img src="images/zaun.jpg" class="story-img right" alt="Zaun">
+
+    <p>
+        <strong class="zaun">Zaun</strong> est une ville souterraine, pauvre et dangereuse.
+        Beaucoup d’habitants vivent dans des conditions difficiles.
+    </p>
+
+    <!-- SECTION 2 -->
+    <h2 class="story-title">Les deux sœurs : Vi et Jinx</h2>
+
+    <img src="images/vi.jpg" class="story-img left" alt="Vi">
+    <img src="images/jinx.jpg" class="story-img right" alt="Jinx">
+
+    <p>
+        Au centre de l’histoire, il y a deux sœurs :
+        <strong class="vi">Vi</strong> et
+        <strong class="jinx">Jinx</strong>.
+        Elles ont grandi à Zaun sous la protection de
+        <strong class="vander">Vander</strong>.
+    </p>
+
+    <p>
+        Vi devient une <strong class="hextech">Enforcer</strong> de Piltover et travaille avec
+        <strong class="hextech">Caitlyn</strong>.
+    </p>
+
+    <p>
+        Jinx tombe sous l’influence de
+        <strong class="silco">Silco</strong>, un chef criminel de Zaun.
+    </p>
+
+    <!-- SECTION 3 -->
+    <h2 class="story-title">Les conflits politiques</h2>
+
+    <img src="images/mel.jpg" class="story-img left" alt="Mel">
+    <img src="images/ambessa.jpg" class="story-img right" alt="Ambessa">
+
+    <p>
+        À Piltover, <strong class="mel">Mel</strong> joue un rôle important dans la politique.
+        Sa mère, <strong class="ambessa">Ambessa</strong>, est une guerrière noxienne puissante.
+    </p>
+
+    <p>
+        À Zaun,
+        <strong class="silco">Silco</strong> veut libérer la ville et utilise le Shimmer
+        pour renforcer ses soldats, comme
+        <strong class="sevika">Sevika</strong>.
+    </p>
+
+    <!-- SECTION 4 -->
+    <h2 class="story-title">Les inventeurs et leurs rêves</h2>
+
+    <img src="images/jayce.jpg" class="story-img left" alt="Jayce">
+    <img src="images/viktor.jpg" class="story-img right" alt="Viktor">
+
+    <p>
+        <strong class="hextech">Jayce</strong> et
+        <strong class="hextech">Viktor</strong> travaillent ensemble pour créer la technologie Hextech.
+    </p>
+
+    <img src="images/heimerdinger.jpg" class="story-img left" alt="Heimerdinger">
+
+    <p>
+        <strong class="heimer">Heimerdinger</strong>, un Yordle très sage.
+    </p>
+
+    <!-- SECTION 5 -->
+    <h2 class="story-title">Les héros de Zaun</h2>
+
+    <img src="images/ekko.jpg" class="story-img left" alt="Ekko">
+    <img src="images/benzo.jpg" class="story-img right" alt="Benzo">
+
+    <p>
+        <strong class="ekko">Ekko</strong>, un jeune génie de Zaun,
+        crée les <strong class="firelights">Firelights</strong> pour protéger les habitants.
+    </p>
+
+    <p>
+        Son mentor était
+        <strong class="benzo">Benzo</strong>, un marchand respecté.
+    </p>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.querySelector(".transition-overlay");
+
+    // Fade in when page loads
+    setTimeout(() => {
+        overlay.classList.remove("transition-active");
+    }, 100);
+
+    // Fade out when clicking a link
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href && !link.href.includes("#")) {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                overlay.classList.add("transition-active");
+                setTimeout(() => {
+                    window.location = link.href;
+                }, 600);
+            });
+        }
+    });
+});
+</script>
+
+<script>
+// Load saved theme
+if (localStorage.getItem("theme") === "zaun") {
+    document.body.classList.add("zaun-theme");
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+    document.body.classList.toggle("zaun-theme");
+
+    // Save theme
+    if (document.body.classList.contains("zaun-theme")) {
+        localStorage.setItem("theme", "zaun");
+    } else {
+        localStorage.setItem("theme", "piltover");
+    }
+});
+</script>
+
+</body>
+</html>

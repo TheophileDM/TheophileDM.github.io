@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Arcane</title>
+</head>
+
+<body class="home">
+
+<button id="theme-toggle">Changer de thème</button>
+
+<div class="transition-overlay"></div>
+
+    <h1 class="titre-principal">ARCANE</h1>
+
+    <div class="menu-container">
+
+        <a href="personnages.html" class="menu-box">
+            <img src="images/personnages.jpg" alt="">
+            <span>Personnages</span>
+        </a>
+
+        <a href="histoire.html" class="menu-box">
+            <img src="images/piltover.jpg" alt="">
+            <span>Histoire</span>
+        </a>
+
+        <a href="timeline.html" class="menu-box">
+            <img src="images/timeline.jpg" alt="">
+            <span>Frise Chronologique</span>
+        </a>
+
+        <a href="quiz.html" class="menu-box">
+            <img src="images/quiz.jpg" alt="">
+            <span>Quiz</span>
+        </a>
+
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.querySelector(".transition-overlay");
+
+    // Fade in when page loads
+    setTimeout(() => {
+        overlay.classList.remove("transition-active");
+    }, 100);
+
+    // Fade out when clicking a link
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href && !link.href.includes("#")) {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                overlay.classList.add("transition-active");
+                setTimeout(() => {
+                    window.location = link.href;
+                }, 600);
+            });
+        }
+    });
+});
+</script>
+
+<script>
+// Load saved theme
+if (localStorage.getItem("theme") === "zaun") {
+    document.body.classList.add("zaun-theme");
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+    document.body.classList.toggle("zaun-theme");
+
+    // Save theme
+    if (document.body.classList.contains("zaun-theme")) {
+        localStorage.setItem("theme", "zaun");
+    } else {
+        localStorage.setItem("theme", "piltover");
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Arcane</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="transition-overlay"></div>
+
+<a href="index.html" class="back-btn">Retour</a>
+
+<h1 class="page-title">Quiz Arcane</h1>
+
+<div class="quiz">
+
+    <!-- Q1 -->
+    <div class="question">
+        <p>1. Quelle ville représente la haute technologie ?</p>
+        <button onclick="check(this, true)">Piltover</button>
+        <button onclick="check(this, false)">Zaun</button>
+        <button onclick="check(this, false)">Noxus</button>
+        <button onclick="check(this, false)">Ionia</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question">
+        <p>2. Qui est la sœur de Jinx ?</p>
+        <button onclick="check(this, false)">Caitlyn</button>
+        <button onclick="check(this, true)">Vi</button>
+        <button onclick="check(this, false)">Mel</button>
+        <button onclick="check(this, false)">Sevika</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question">
+        <p>3. Quel personnage dirige Zaun dans Arcane ?</p>
+        <button onclick="check(this, false)">Jayce</button>
+        <button onclick="check(this, false)">Vander</button>
+        <button onclick="check(this, true)">Silco</button>
+        <button onclick="check(this, false)">Ekko</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question">
+        <p>4. Qui est le fondateur des Firelights ?</p>
+        <button onclick="check(this, false)">Viktor</button>
+        <button onclick="check(this, false)">Benzo</button>
+        <button onclick="check(this, true)">Ekko</button>
+        <button onclick="check(this, false)">Singed</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question">
+        <p>5. Quel scientifique cherche à améliorer l’humanité ?</p>
+        <button onclick="check(this, false)">Jayce</button>
+        <button onclick="check(this, true)">Viktor</button>
+        <button onclick="check(this, false)">Heimerdinger</button>
+        <button onclick="check(this, false)">Mel</button>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question">
+        <p>6. Qui est la mère de Mel ?</p>
+        <button onclick="check(this, false)">Caitlyn</button>
+        <button onclick="check(this, false)">Sevika</button>
+        <button onclick="check(this, true)">Ambessa</button>
+        <button onclick="check(this, false)">Isha</button>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question">
+        <p>7. Quelle ville est souterraine et pauvre ?</p>
+        <button onclick="check(this, false)">Piltover</button>
+        <button onclick="check(this, false)">Navori</button>
+        <button onclick="check(this, true)">Zaun</button>
+        <button onclick="check(this, false)">Demacia</button>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question">
+        <p>8. Qui est le mentor d’Ekko ?</p>
+        <button onclick="check(this, false)">Heimerdinger</button>
+        <button onclick="check(this, true)">Benzo</button>
+        <button onclick="check(this, false)">Silco</button>
+        <button onclick="check(this, false)">Vander</button>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question">
+        <p>9. Quel personnage est un Yordle inventeur ?</p>
+        <button onclick="check(this, false)">Singed</button>
+        <button onclick="check(this, false)">Ekko</button>
+        <button onclick="check(this, true)">Heimerdinger</button>
+        <button onclick="check(this, false)">Jayce</button>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question">
+        <p>10. Qui est la partenaire de Vi dans la police ?</p>
+        <button onclick="check(this, false)">Mel</button>
+        <button onclick="check(this, false)">Ambessa</button>
+        <button onclick="check(this, true)">Caitlyn</button>
+        <button onclick="check(this, false)">Sevika</button>
+    </div>
+
+    <!-- Restart -->
+    <div style="text-align:center; margin-top:30px;">
+        <button onclick="restartQuiz()" style="padding:10px 20px; font-size:16px;">
+            Recommencer le quiz
+        </button>
+    </div>
+
+</div>
+
+<script>
+function check(btn, correct) {
+    btn.style.backgroundColor = correct ? "green" : "red";
+}
+
+function restartQuiz() {
+    const buttons = document.querySelectorAll(".quiz button");
+    buttons.forEach(btn => {
+        btn.style.backgroundColor = "#2a4c7a";
+    });
+    window.scrollTo(0, 0);
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.querySelector(".transition-overlay");
+
+    // Fade in when page loads
+    setTimeout(() => {
+        overlay.classList.remove("transition-active");
+    }, 100);
+
+    // Fade out when clicking a link
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href && !link.href.includes("#")) {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                overlay.classList.add("transition-active");
+                setTimeout(() => {
+                    window.location = link.href;
+                }, 600);
+            });
+        }
+    });
+});
+</script>
+
+<script>
+// Load saved theme
+if (localStorage.getItem("theme") === "zaun") {
+    document.body.classList.add("zaun-theme");
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+    document.body.classList.toggle("zaun-theme");
+
+    // Save theme
+    if (document.body.classList.contains("zaun-theme")) {
+        localStorage.setItem("theme", "zaun");
+    } else {
+        localStorage.setItem("theme", "piltover");
+    }
+});
+</script>
+
+</body>
+</html>

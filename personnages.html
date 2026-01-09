@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Personnages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="transition-overlay"></div>
+
+<a href="index.html" class="back-btn">Retour</a>
+
+<h1 class="page-title">Personnages</h1>
+
+<div class="grid-personnages">
+
+    <!-- Jinx -->
+    <div class="perso">
+        <img src="images/jinx.jpg" alt="Jinx">
+        <div class="popup">
+            <h3>Jinx</h3>
+            <p>Instable et imprévisible. Elle est brillante mais détruite par son passé. Elle transforme sa douleur en chaos et violence.</p>
+        </div>
+    </div>
+
+    <!-- Vi -->
+    <div class="perso">
+        <img src="images/vi.jpg" alt="Vi">
+        <div class="popup">
+            <h3>Vi</h3>
+            <p>Forte, directe et protectrice. Elle se bat pour ceux qu’elle aime, surtout sa sœur Jinx, même si elle ne sait pas toujours comment s’y prendre.</p>
+        </div>
+    </div>
+
+    <!-- Jayce -->
+    <div class="perso">
+        <img src="images/jayce.jpg" alt="Jayce">
+        <div class="popup">
+            <h3>Jayce</h3>
+            <p>Idéaliste au départ. Il veut changer le monde grâce à la technologie, mais le pouvoir et la politique le font peu à peu changer.</p>
+        </div>
+    </div>
+
+    <!-- Mel -->
+    <div class="perso">
+        <img src="images/mel.jpg" alt="Mel">
+        <div class="popup">
+            <h3>Mel</h3>
+            <p>Intelligente, calme et stratégique. Elle sait manipuler sans lever la voix et pense toujours plusieurs coups à l’avance.</p>
+        </div>
+    </div>
+
+    <!-- Ekko -->
+    <div class="perso">
+        <img src="images/ekko.jpg" alt="Ekko">
+        <div class="popup">
+            <h3>Ekko</h3>
+            <p>Malin, débrouillard et courageux. Il représente l’espoir de Zaun et essaie de construire quelque chose de meilleur.</p>
+        </div>
+    </div>
+
+    <!-- Viktor -->
+    <div class="perso">
+        <img src="images/viktor.jpg" alt="Viktor">
+        <div class="popup">
+            <h3>Viktor</h3>
+            <p>Génie fragile, obsédé par le progrès. Il veut aider l’humanité, mais son corps et ses choix le poussent vers quelque chose de dangereux.</p>
+        </div>
+    </div>
+
+    <!-- Vander -->
+    <div class="perso">
+        <img src="images/vander.jpg" alt="Vander">
+        <div class="popup">
+            <h3>Vander</h3>
+            <p>Figure paternelle et protectrice. Il veut la paix entre Zaun et Piltover et fait tout pour protéger les enfants.</p>
+        </div>
+    </div>
+
+    <!-- Singed -->
+    <div class="perso">
+        <img src="images/singed.jpg" alt="Singed">
+        <div class="popup">
+            <h3>Singed</h3>
+            <p>Scientifique froid et sans morale. Pour lui, la souffrance n’est qu’un outil au service de la science.</p>
+        </div>
+    </div>
+
+    <!-- Silco -->
+    <div class="perso">
+        <img src="images/silco.jpg" alt="Silco">
+        <div class="popup">
+            <h3>Silco</h3>
+            <p>Antagoniste complexe. Cruel mais convaincu d’agir pour Zaun. Il aime Jinx comme une fille, même si son amour est toxique.</p>
+        </div>
+    </div>
+
+    <!-- Ambessa -->
+    <div class="perso">
+        <img src="images/ambessa.jpg" alt="Ambessa">
+        <div class="popup">
+            <h3>Ambessa</h3>
+            <p>Guerrière dure et dominante. Elle croit que la force et la peur sont les seuls vrais moyens de gouverner.</p>
+        </div>
+    </div>
+
+    <!-- Caitlyn -->
+    <div class="perso">
+        <img src="images/caitlyn.jpg" alt="Caitlyn">
+        <div class="popup">
+            <h3>Caitlyn</h3>
+            <p>Juste, posée et déterminée. Elle croit en la loi et cherche la vérité, même quand ça la met en danger.</p>
+        </div>
+    </div>
+
+    <!-- Sevika -->
+    <div class="perso">
+        <img src="images/sevika.jpg" alt="Sevika">
+        <div class="popup">
+            <h3>Sevika</h3>
+            <p>Loyale, violente et pragmatique. Elle respecte la force et suit Silco sans se poser trop de questions.</p>
+        </div>
+    </div>
+
+    <!-- Heimerdinger -->
+    <div class="perso">
+        <img src="images/heimerdinger.jpg" alt="Heimerdinger">
+        <div class="popup">
+            <h3>Heimerdinger</h3>
+            <p>Savant ancien et prudent. Il a peur du changement trop rapide et préfère la sécurité au progrès.</p>
+        </div>
+    </div>
+
+    <!-- Isha -->
+    <div class="perso">
+        <img src="images/isha.jpg" alt="Isha">
+        <div class="popup">
+            <h3>Isha</h3>
+            <p>Elle représente les enfants innocents de Zaun pris dans la violence des adultes. Elle est très proche de Jinx.</p>
+        </div>
+    </div>
+
+    <!-- Benzo -->
+    <div class="perso">
+        <img src="images/benzo.jpg" alt="Benzo">
+        <div class="popup">
+            <h3>Benzo</h3>
+            <p>Marchand et figure rassurante. Il protège les enfants et soutient Vander dans sa vision de paix.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.querySelector(".transition-overlay");
+
+    // Fade in when page loads
+    setTimeout(() => {
+        overlay.classList.remove("transition-active");
+    }, 100);
+
+    // Fade out when clicking a link
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href && !link.href.includes("#")) {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                overlay.classList.add("transition-active");
+                setTimeout(() => {
+                    window.location = link.href;
+                }, 600);
+            });
+        }
+    });
+});
+</script>
+
+<script>
+// Load saved theme
+if (localStorage.getItem("theme") === "zaun") {
+    document.body.classList.add("zaun-theme");
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+    document.body.classList.toggle("zaun-theme");
+
+    // Save theme
+    if (document.body.classList.contains("zaun-theme")) {
+        localStorage.setItem("theme", "zaun");
+    } else {
+        localStorage.setItem("theme", "piltover");
+    }
+});
+</script>
+
+</body>
+</html>

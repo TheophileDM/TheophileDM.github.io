@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Frise chronologique d'Arcane</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="split-bg">
+
+<div class="transition-overlay"></div>
+
+<a href="index.html" class="back-btn">Retour</a>
+
+<h1 class="page-title neon-title">Frise chronologique d'Arcane</h1>
+
+<div class="timeline-container">
+
+    <!-- Événement 1 -->
+    <div class="timeline-item left">
+        <img src="images/vi_jinx_enfants.jpg" class="timeline-img" alt="Vi et Jinx enfants">
+        <div class="timeline-content">
+            <h3>La jeunesse de Vi et Jinx</h3>
+            <p>Vi et Powder (future Jinx) grandissent dans les rues de Zaun, un endroit pauvre et dangereux. Malgré les difficultés, elles forment une petite famille avec Vander, qui les protège comme un père. Les deux sœurs rêvent d’un avenir meilleur, loin de la violence et de la misère.</p>
+        </div>
+    </div>
+
+    <!-- Événement 2 -->
+    <div class="timeline-item right">
+        <img src="images/vander.jpg" class="timeline-img" alt="Vander">
+        <div class="timeline-content">
+            <h3>La mort de Vander</h3>
+            <p>Lors d’un affrontement avec les Enforcers de Piltover, Vander se sacrifie pour sauver Vi et Powder. Sa mort marque un tournant tragique : Vi perd son repère, et Powder sombre dans la culpabilité. Cet événement brise définitivement leur enfance.</p>
+        </div>
+    </div>
+
+    <!-- Événement 3 -->
+    <div class="timeline-item left">
+        <img src="images/jinx_silco.jpg" class="timeline-img" alt="Jinx et Silco">
+        <div class="timeline-content">
+            <h3>La séparation des sœurs</h3>
+            <p>Après la mort de Vander, Vi est arrêtée et emprisonnée. Seule et perdue, Powder est recueillie par Silco, un criminel influent de Zaun. Il devient pour elle une nouvelle figure paternelle, mais l’entraîne dans un monde de violence et de manipulation.</p>
+        </div>
+    </div>
+
+    <!-- Événement 4 -->
+    <div class="timeline-item right">
+        <img src="images/silco.jpg" class="timeline-img" alt="Silco">
+        <div class="timeline-content">
+            <h3>La montée de Silco</h3>
+            <p>Silco prend le contrôle de Zaun et rêve d’en faire une nation indépendante. Il utilise le Shimmer, une substance dangereuse, pour créer une armée. Sous son influence, Powder devient Jinx, une inventrice instable et redoutable.</p>
+        </div>
+    </div>
+
+    <!-- Événement 5 -->
+    <div class="timeline-item left">
+        <img src="images/jayce_viktor.jpg" class="timeline-img" alt="Jayce et Viktor">
+        <div class="timeline-content">
+            <h3>La création de l’Hextech</h3>
+            <p>À Piltover, Jayce et Viktor découvrent comment stabiliser la magie grâce à la technologie Hextech. Leur invention révolutionne la ville et attire l’attention du Conseil. Mais leurs visions opposées créent des tensions : Jayce veut protéger Piltover, Viktor veut améliorer la vie de tous, même au prix de risques.</p>
+        </div>
+    </div>
+
+    <!-- Événement 6 -->
+    <div class="timeline-item right">
+        <img src="images/ekko_firelights.jpg" class="timeline-img" alt="Ekko et les Firelights">
+        <div class="timeline-content">
+            <h3>Les Firelights apparaissent</h3>
+            <p>Ekko, un jeune génie de Zaun, refuse de suivre Silco. Il fonde les Firelights, un groupe de résistance qui protège les habitants contre le Shimmer et les conflits. Ekko devient un symbole d’espoir pour Zaun, malgré les dangers.</p>
+        </div>
+    </div>
+
+    <!-- Événement 7 -->
+    <div class="timeline-item left">
+        <img src="images/vi_caitlyn.jpg" class="timeline-img" alt="Vi et Caitlyn">
+        <div class="timeline-content">
+            <h3>Vi devient Enforcer</h3>
+            <p>Libérée de prison, Vi s’allie avec Caitlyn, une Enforcer de Piltover. Ensemble, elles enquêtent sur les crimes liés au Shimmer et tentent de retrouver Jinx. Leur duo improbable devient essentiel pour comprendre les tensions entre les deux villes.</p>
+        </div>
+    </div>
+
+    <!-- Événement 8 -->
+    <div class="timeline-item right">
+        <img src="images/final_scene.jpg" class="timeline-img" alt="Conflit final">
+        <div class="timeline-content">
+            <h3>Le conflit final</h3>
+            <p>Les tensions entre Piltover et Zaun atteignent leur point de rupture. Jinx, déchirée entre Vi et Silco, prend une décision dramatique qui change le destin des deux villes. La frise se termine sur un moment explosif, annonçant une guerre imminente.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.querySelector(".transition-overlay");
+
+    // Fade in when page loads
+    setTimeout(() => {
+        overlay.classList.remove("transition-active");
+    }, 100);
+
+    // Fade out when clicking a link
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href && !link.href.includes("#")) {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                overlay.classList.add("transition-active");
+                setTimeout(() => {
+                    window.location = link.href;
+                }, 600);
+            });
+        }
+    });
+});
+</script>
+
+<script>
+// Load saved theme
+if (localStorage.getItem("theme") === "zaun") {
+    document.body.classList.add("zaun-theme");
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+    document.body.classList.toggle("zaun-theme");
+
+    // Save theme
+    if (document.body.classList.contains("zaun-theme")) {
+        localStorage.setItem("theme", "zaun");
+    } else {
+        localStorage.setItem("theme", "piltover");
+    }
+});
+</script>
+
+</body>
+</html>
